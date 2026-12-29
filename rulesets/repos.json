@@ -10,7 +10,6 @@
   "Interlink": { "checks": ["Unified Protocol Verification"] },
   "Javascript-Packages": { "checks": ["Lint and typecheck", "Test (Node 22)", "Install the packed tarball"] },
   "Learn-Quant": { "checks": ["lint", "Python 3.12", "JavaScript (Node 22)", "Docs build"] },
-  "Midnight.AI": { "checks": ["check"] },
   "Pine-A-Script": { "checks": ["test"] },
   "Python-Packages": { "checks": ["Lint", "Test (Python 3.12, ubuntu-latest)", "Build and check package", "Build docs"] },
   "TickerAtlas": { "checks": ["check"] },

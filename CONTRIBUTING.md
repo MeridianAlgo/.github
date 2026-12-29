@@ -130,10 +130,10 @@ If you discover a security vulnerability:
 
 ### License & Ethics
 
-Contributions to **MeridianAlgo** are released under multiple licenses.
+Contributions to **MeridianAlgo** are released under the MIT License, unless the repository says otherwise.
 By contributing, you agree that:
 
-* Your code and ideas may be reused and adapted for **non-commercial research**.
+* Your contribution is released under the license of the repository you contribute to.
 * You maintain authorship credit under the open license.
 * You will not submit proprietary or confidential data/code.
 
