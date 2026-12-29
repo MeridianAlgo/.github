@@ -3,7 +3,7 @@
   ".github": { "checks": [] },
   "Apex-Analysis": { "checks": ["check"] },
   "AraAI": { "checks": ["Lint & Format"] },
-  "Basic-Sentiment-Analysis": { "checks": [] },
+  "Basic-Sentiment-Analysis": { "checks": ["lint-and-test (3.12)"] },
   "Cryptvault": { "checks": ["Lint (Ruff + Bandit)", "Python 3.12 / ubuntu-latest"] },
   "FinAI": { "pull_request": false },
   "FinDB": { "pull_request": false },
