@@ -24,12 +24,15 @@ BYPASS = [
 
 
 def ruleset(name, target, include, rules, existing=None):
-    """Existing bypass actors are kept, so a bot that can push today still can."""
+    """Apps that can bypass today still can. The write and maintain roles can't, or the rules would bind nobody."""
     kept = list(BYPASS)
     seen = {(a["actor_type"], a["actor_id"]) for a in kept}
     for a in (existing or {}).get("bypass_actors") or []:
         # GitHub reports OrganizationAdmin with an id of 1 or null
-        if a["actor_type"] not in ("OrganizationAdmin", "DeployKey") and (a["actor_type"], a["actor_id"]) not in seen:
+        if (
+            a["actor_type"] not in ("OrganizationAdmin", "DeployKey", "RepositoryRole")
+            and (a["actor_type"], a["actor_id"]) not in seen
+        ):
             kept.append(a)
     return {
         "name": name,
@@ -133,8 +136,9 @@ def self_test(repos):
     assert "required_status_checks" not in kinds(main_ruleset({"checks": []}))
     assert {"pull_request", "required_status_checks"} <= kinds(main_ruleset({"checks": ["test"]}))
     app = {"actor_id": 42, "actor_type": "Integration", "bypass_mode": "always"}
+    write = {"actor_id": 4, "actor_type": "RepositoryRole", "bypass_mode": "always"}
     admin = {"actor_id": 1, "actor_type": "OrganizationAdmin", "bypass_mode": "always"}
-    assert main_ruleset({"checks": []}, {"bypass_actors": [app, admin]})["bypass_actors"] == BYPASS + [app]
+    assert main_ruleset({"checks": []}, {"bypass_actors": [app, admin, write]})["bypass_actors"] == BYPASS + [app]
     assert matches({"a": [{"b": 1}]}, {"a": [{"b": 1, "extra": 2}]}) and not matches({"a": [1]}, {"a": [1, 2]})
     for name, config in repos.items():
         assert not config.get("pull_request", True) or isinstance(config["checks"], list), name
