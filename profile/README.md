@@ -18,7 +18,6 @@ Our repositories are grouped by focus area. Each one has its own README with set
 * **[FinAI](https://github.com/MeridianAlgo/FinAI)**. In-house LLM research focused on finance-based chats and requests.
 * **[Cryptvault](https://github.com/MeridianAlgo/Cryptvault)**. Professional-grade cryptocurrency analysis with advanced AI and ML predictions, 50+ pattern recognition, and terminal charts.
 * **[FinDB](https://github.com/MeridianAlgo/FinDB)**. Multi-source financial data scraper and database with daily automated updates.
-* **[Midnight.AI](https://github.com/MeridianAlgo/Midnight.AI)**. Multi-objective trading engine with a pretrained model, direct Alpaca API paper trading, and a built-in backtester.
 
 ### Education and Learning
 
